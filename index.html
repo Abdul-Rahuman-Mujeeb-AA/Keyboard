@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Virtual Keyboard</title>
+        <!-- tw cdn -->
+        <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    </head>
+    <body class="min-h-screen bg-cyan-950 flex items-center justify-center p-2">
+
+        <div
+            class="w-full max-w-[935px] bg-slate-500 rounded-[5px] p-2 md:p-5 shadow-2xl">
+
+            <div class="text-center mb-4">
+                <textarea id="result"
+                    class="bg-white w-full h-[80px] rounded-[5px] px-4 py-2 text-slate-950 font-medium focus:outline-none"
+                    placeholder="Type here..."></textarea>
+            </div>
+
+            <div class="grid grid-cols-12 gap-1 mb-2">
+                <button onclick="display(1)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">1</button>
+                <button onclick="display(2)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">2</button>
+                <button onclick="display(3)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">3</button>
+                <button onclick="display(4)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">4</button>
+                <button onclick="display(5)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">5</button>
+                <button onclick="display(6)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">6</button>
+                <button onclick="display(7)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">7</button>
+                <button onclick="display(8)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">8</button>
+                <button onclick="display(9)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">9</button>
+                <button onclick="display(0)"
+                    class="col-span-1 border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">0</button>
+                <button onclick="backspace()"
+                    class="col-span-2 bg-black text-white rounded-[5px] h-[40px] hover:bg-red-700 text-[10px] md:text-xs uppercase">backspace</button>
+            </div>
+
+            <div class="grid grid-cols-10 gap-1 mb-2">
+                <button onclick="display('-')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">-</button>
+                <button onclick="display('+')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">+</button>
+                <button onclick="display('!')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">!</button>
+                <button onclick="display('@')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">@</button>
+                <button onclick="display('#')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">#</button>
+                <button onclick="display('$')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">$</button>
+                <button onclick="display('%')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">%</button>
+                <button onclick="display('^')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">^</button>
+                <button onclick="display('&')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">&</button>
+                <button onclick="display('*')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black">*</button>
+            </div>
+
+            <div class="flex gap-1 mb-2">
+                <button onclick="caps()"
+                    class="bg-black text-white rounded-[5px] w-[15%] h-[40px] hover:bg-red-700 text-[10px] uppercase">caps
+                    lock</button>
+                <div class="flex-1 grid grid-cols-10 gap-1">
+                    <button onclick="displayLetter('Q')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">Q</button>
+                    <button onclick="displayLetter('W')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">W</button>
+                    <button onclick="displayLetter('E')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">E</button>
+                    <button onclick="displayLetter('R')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">R</button>
+                    <button onclick="displayLetter('T')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">T</button>
+                    <button onclick="displayLetter('Y')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">Y</button>
+                    <button onclick="displayLetter('U')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">U</button>
+                    <button onclick="displayLetter('I')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">I</button>
+                    <button onclick="displayLetter('O')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">O</button>
+                    <button onclick="displayLetter('P')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">P</button>
+                </div>
+                <button onclick="enter()"
+                    class="bg-black text-white rounded-[5px] w-[15%] h-[40px] hover:bg-red-700 text-[10px] uppercase">enter</button>
+            </div>
+
+            <div class="grid grid-cols-9 gap-1 mb-2">
+                <button onclick="displayLetter('A')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">A</button>
+                <button onclick="displayLetter('S')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">S</button>
+                <button onclick="displayLetter('D')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">D</button>
+                <button onclick="displayLetter('F')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">F</button>
+                <button onclick="displayLetter('G')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">G</button>
+                <button onclick="displayLetter('H')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">H</button>
+                <button onclick="displayLetter('J')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">J</button>
+                <button onclick="displayLetter('K')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">K</button>
+                <button onclick="displayLetter('L')"
+                    class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">L</button>
+            </div>
+
+            <div class="flex gap-1">
+                <div class="flex-1 grid grid-cols-7 gap-1">
+                    <button onclick="displayLetter('Z')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">Z</button>
+                    <button onclick="displayLetter('X')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">X</button>
+                    <button onclick="displayLetter('C')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">C</button>
+                    <button onclick="displayLetter('V')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">V</button>
+                    <button onclick="displayLetter('B')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">B</button>
+                    <button onclick="displayLetter('N')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">N</button>
+                    <button onclick="displayLetter('M')"
+                        class="border border-white rounded-[5px] h-[40px] text-white hover:bg-white hover:text-black text-xs md:text-base">M</button>
+                </div>
+                <button onclick="space()"
+                    class="bg-black rounded-[5px] w-[30%] h-[40px] text-white hover:bg-red-700 text-xs uppercase">space</button>
+            </div>
+
+        </div>
+
+    </body>
+    <!-- js cdn -->
+    <script src="script.js"></script>
+</html>
